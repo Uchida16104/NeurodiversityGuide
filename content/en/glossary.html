@@ -1,0 +1,29 @@
+<article class="ease-enter">
+  <header class="article-header"><p class="eyebrow">08 / REFERENCE</p><h2>Glossary, sources, and how to use this guide</h2><p>Search the key terms below. Definitions are short reminders; use the topic pages and authoritative references for the fuller explanation.</p></header>
+  <section id="glossary-vue" class="glossary-widget" aria-label="Searchable glossary">
+    <label for="glossary-search" class="control-label">Search terms</label>
+    <input id="glossary-search" class="glossary-search" type="search" v-model.trim="query" placeholder="Try: adaptive functioning, co-occurrence, neurodevelopment…" autocomplete="off">
+    <div class="glossary-grid">
+      <article class="glossary-item" v-for="term in filteredTerms" :key="term.term"><h4>{{ term.term }}</h4><p>{{ term.definition }}</p></article>
+    </div>
+    <p class="empty-state" v-if="filteredTerms.length === 0">No matching term. Try a shorter search.</p>
+    <p class="chart-note" v-text="filteredTerms.length + ' terms shown'"></p>
+  </section>
+  <h3>Key sources used</h3>
+  <ol class="reference-list">
+    <li><a href="https://www.who.int/standards/classifications/classification-of-diseases" target="_blank" rel="noopener noreferrer">World Health Organization — International Classification of Diseases (ICD)</a>. Use the current ICD-11 browser and clinical descriptions for diagnostic classification.</li>
+    <li><a href="https://www.who.int/news-room/fact-sheets/detail/mental-disorders" target="_blank" rel="noopener noreferrer">World Health Organization — Mental disorders</a>. Definition and overview of mental disorders and neurodevelopmental disorders.</li>
+    <li><a href="https://www.cdc.gov/child-development/about/developmental-disability-basics.html" target="_blank" rel="noopener noreferrer">U.S. Centers for Disease Control and Prevention — Developmental Disability Basics</a>. Public-health overview of developmental disabilities.</li>
+    <li><a href="https://www.psychiatry.org/patients-families/intellectual-disability/what-is-intellectual-disability" target="_blank" rel="noopener noreferrer">American Psychiatric Association — What is Intellectual Disability?</a>. Intellectual and adaptive functioning and assessment overview.</li>
+    <li><a href="https://www.who.int/health-topics/disability" target="_blank" rel="noopener noreferrer">World Health Organization — Disability</a>. Rights, participation, and environmental barriers.</li>
+  </ol>
+  <h3>How to interpret the content</h3>
+  <ul>
+    <li>This is educational material, not medical advice, diagnosis, a clinical guideline, or a legal opinion.</li>
+    <li>Terminology differs across countries, clinical systems, disability communities, and service eligibility rules.</li>
+    <li>ICD-11 and other classification systems are updated. Check the current official source when making clinical or administrative decisions.</li>
+    <li>Examples are illustrative and do not describe everyone with a diagnosis.</li>
+  </ul>
+  <div class="info-card"><strong>Translation status</strong><p>English and Japanese topic pages are included in this release. The interface also has language labels for Simplified Chinese, Korean, Spanish, and Nepali; until translated topic pages are added, those selections show the English article text with a clear notice. The locale routing is designed so new translation folders can be added without changing the navigation structure.</p></div>
+  <p class="chart-note">Last content review: December 2026. Library versions are pinned in <code>index.html</code> for reproducibility; check official release notes before upgrading.</p>
+</article>
