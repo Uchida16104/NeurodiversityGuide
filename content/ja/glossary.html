@@ -1,0 +1,29 @@
+<article class="ease-enter">
+  <header class="article-header"><p class="eyebrow">08 / 参考情報</p><h2>用語集、参考資料、このガイドの使い方</h2><p>下の用語集からキーワードを検索できます。短い説明は要点の確認用です。詳しい説明には各項目と公的資料を参照してください。</p></header>
+  <section id="glossary-vue" class="glossary-widget" aria-label="検索可能な用語集">
+    <label for="glossary-search" class="control-label">用語を検索</label>
+    <input id="glossary-search" class="glossary-search" type="search" v-model.trim="query" placeholder="例：適応機能、併存、神経発達…" autocomplete="off">
+    <div class="glossary-grid">
+      <article class="glossary-item" v-for="term in filteredTerms" :key="term.term"><h4>{{ term.term }}</h4><p>{{ term.definition }}</p></article>
+    </div>
+    <p class="empty-state" v-if="filteredTerms.length === 0">該当する用語がありません。短い語句で検索してください。</p>
+    <p class="chart-note" v-text="filteredTerms.length + ' 件を表示'"></p>
+  </section>
+  <h3>主な参考資料</h3>
+  <ol class="reference-list">
+    <li><a href="https://www.who.int/standards/classifications/classification-of-diseases" target="_blank" rel="noopener noreferrer">世界保健機関（WHO）— 国際疾病分類（ICD）</a>。診断分類の確認には、最新のICD-11ブラウザーと臨床記述を参照してください。</li>
+    <li><a href="https://www.who.int/news-room/fact-sheets/detail/mental-disorders" target="_blank" rel="noopener noreferrer">WHO — Mental disorders</a>。精神疾患および神経発達症群の定義と概要。</li>
+    <li><a href="https://www.cdc.gov/child-development/about/developmental-disability-basics.html" target="_blank" rel="noopener noreferrer">米国疾病予防管理センター（CDC）— Developmental Disability Basics</a>。発達障害に関する公衆衛生上の概要。</li>
+    <li><a href="https://www.psychiatry.org/patients-families/intellectual-disability/what-is-intellectual-disability" target="_blank" rel="noopener noreferrer">米国精神医学会（APA）— What is Intellectual Disability?</a>。知的機能、適応機能、評価の概要。</li>
+    <li><a href="https://www.who.int/health-topics/disability" target="_blank" rel="noopener noreferrer">WHO — Disability</a>。障害、権利、社会参加、環境上の障壁。</li>
+  </ol>
+  <h3>内容を読む際の注意</h3>
+  <ul>
+    <li>本サイトは教育目的の情報であり、医療助言、診断、診療ガイドライン、法律相談ではありません。</li>
+    <li>用語は国、臨床分類、障害当事者のコミュニティ、福祉サービスの制度によって異なります。</li>
+    <li>ICD-11などの分類体系は更新されます。医療や行政上の判断では最新の公的情報を確認してください。</li>
+    <li>具体例は説明用であり、同じ診断名の人全員に当てはまるものではありません。</li>
+  </ul>
+  <div class="info-card"><strong>翻訳の対応状況</strong><p>このリリースでは、英語と日本語の各トピックページを収録しています。画面表示は簡体字中国語、韓国語、スペイン語、ネパール語にも対応する選択肢を用意していますが、各言語のトピック翻訳を追加するまでは、英語の記事を表示し、その旨を画面上に案内します。言語別フォルダーを追加すれば、ナビゲーション構造を変更せずに翻訳を拡張できます。</p></div>
+  <p class="chart-note">内容確認：2026年12月。ライブラリのバージョンは再現性のため <code>index.html</code> に固定しています。更新前に公式リリース情報を確認してください。</p>
+</article>
