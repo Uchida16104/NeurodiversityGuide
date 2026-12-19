@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-font="sans" data-font-style="normal" data-text-size="normal" data-density="comfortable">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An accessible, multilingual learning guide to developmental disabilities, mental health conditions, and intellectual disability.">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Understanding Development, Mental Health & Intellectual Disability</title>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.11/dist/htmx.min.js" integrity="sha384-2OatzQy1H+Zd/IIrjr1TcuDGqLXeHhbooAyJY1KdQMKnr4LZ22k31GBLdYKHmVjg" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.17.6/dist/cdn.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/vue@3.5.48/dist/vue.global.prod.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/hyperscript.org@0.9.94/dist/_hyperscript.min.js" integrity="sha384-Vhc5IAlz1zenO+d5PjrPP8UuDzlMX30xrv2aMzX0DWZ15ZUvqX7RBqvRTEsavX4R" crossorigin="anonymous"></script>
+  <script defer src="assets/js/app.js"></script>
+</head>
+<body x-data="appShell()" data-app="neurodiversity-guide">
+  <a class="skip-link" href="#main-content" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand flex items-center gap-3" href="index.html" aria-label="Guide home">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span class="brand-copy"><strong>NEURO<span>GUIDE</span></strong><small data-i18n="brandSub">A clear, inclusive learning guide</small></span>
+      </a>
+      <div class="header-actions flex items-center gap-3">
+        <label class="control-label" for="language" data-i18n="language">Language</label>
+        <select id="language" class="control-select" aria-label="Language">
+          <option value="en">English</option>
+          <option value="ja">日本語</option>
+          <option value="zh">简体中文</option>
+          <option value="ko">한국어</option>
+          <option value="es">Español</option>
+          <option value="ne">नेपाली</option>
+        </select>
+        <button class="icon-button settings-toggle" type="button" @click="settingsOpen = !settingsOpen" :aria-expanded="settingsOpen.toString()" aria-controls="design-settings">
+          <span aria-hidden="true">⚙</span><span data-i18n="design">Design</span>
+        </button>
+      </div>
+    </div>
+    <div id="design-settings" class="settings-panel" x-cloak x-show="settingsOpen" x-transition.opacity>
+      <div class="settings-grid">
+        <label><span data-i18n="theme">Theme</span>
+          <select id="theme" class="control-select">
+            <option value="light">Light</option><option value="dark">Dark</option><option value="sepia">Sepia</option><option value="ocean">Ocean</option><option value="forest">Forest</option><option value="contrast">High contrast</option>
+          </select>
+        </label>
+        <label><span data-i18n="font">Typeface</span>
+          <select id="font-family" class="control-select">
+            <option value="sans">Gothic / Sans serif</option><option value="serif">Mincho / Serif</option><option value="mono">Monospace</option>
+          </select>
+        </label>
+        <label><span data-i18n="textSize">Text size</span>
+          <select id="text-size" class="control-select">
+            <option value="small">Small</option><option value="normal" selected>Default</option><option value="large">Large</option><option value="xlarge">Extra large</option>
+          </select>
+        </label>
+        <label><span data-i18n="textStyle">Text style</span>
+          <select id="font-style" class="control-select">
+            <option value="normal">Normal</option><option value="italic">Italic</option>
+          </select>
+        </label>
+        <label><span data-i18n="density">Layout density</span>
+          <select id="density" class="control-select">
+            <option value="comfortable">Comfortable</option><option value="compact">Compact</option>
+          </select>
+        </label>
+        <button type="button" class="text-button" id="reset-design" data-i18n="reset">Reset design</button>
+      </div>
+      <p class="settings-hint" data-i18n="settingsHint">These controls change the reading interface only. They do not change the meaning of the content.</p>
+    </div>
+  </header>
+
+  <section class="hero-band">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="eyebrow">LEARN · UNDERSTAND · INCLUDE</p>
+        <h1 data-i18n="heroTitle">Understanding developmental, mental health, and intellectual disabilities</h1>
+        <p class="hero-lede" data-i18n="heroLede">A structured guide to definitions, differences, overlap, assessment, and practical support — written to be clear without reducing people to labels.</p>
+        <div class="hero-tags flex flex-wrap gap-2"><span data-i18n="tagEvidence">Evidence-informed</span><span data-i18n="tagAccessible">Accessibility-first</span><span data-i18n="tagMultilingual">Multilingual-ready</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit-core">∞</div><span class="orbit-dot dot-one"></span><span class="orbit-dot dot-two"></span><span class="orbit-dot dot-three"></span>
+      </div>
+    </div>
+  </section>
+
+  <main id="main-content" class="page-shell">
+    <aside class="sidebar" aria-label="Table of contents">
+      <div class="sidebar-heading"><span data-i18n="contents">CONTENTS</span><span class="sidebar-count">08</span></div>
+      <nav id="topic-nav" class="topic-nav grid gap-1">
+        <a class="topic-link is-active" href="content/en/overview.html" hx-get="content/en/overview.html" hx-target="#content" hx-swap="innerHTML" hx-indicator=".loading-indicator" data-page="overview" data-i18n="navOverview"><span>01</span> Overview</a>
+        <a class="topic-link" href="content/en/developmental.html" hx-get="content/en/developmental.html" hx-target="#content" hx-swap="innerHTML" hx-indicator=".loading-indicator" data-page="developmental" data-i18n="navDevelopmental"><span>02</span> Developmental disabilities</a>
+        <a class="topic-link" href="content/en/mental-health.html" hx-get="content/en/mental-health.html" hx-target="#content" hx-swap="innerHTML" hx-indicator=".loading-indicator" data-page="mental-health" data-i18n="navMental"><span>03</span> Mental health conditions</a>
+        <a class="topic-link" href="content/en/intellectual.html" hx-get="content/en/intellectual.html" hx-target="#content" hx-swap="innerHTML" hx-indicator=".loading-indicator" data-page="intellectual" data-i18n="navIntellectual"><span>04</span> Intellectual disability</a>
+        <a class="topic-link" href="content/en/overlap.html" hx-get="content/en/overlap.html" hx-target="#content" hx-swap="innerHTML" hx-indicator=".loading-indicator" data-page="overlap" data-i18n="navOverlap"><span>05</span> How they relate</a>
+        <a class="topic-link" href="content/en/assessment.html" hx-get="content/en/assessment.html" hx-target="#content" hx-swap="innerHTML" hx-indicator=".loading-indicator" data-page="assessment" data-i18n="navAssessment"><span>06</span> Assessment</a>
+        <a class="topic-link" href="content/en/support.html" hx-get="content/en/support.html" hx-target="#content" hx-swap="innerHTML" hx-indicator=".loading-indicator" data-page="support" data-i18n="navSupport"><span>07</span> Support & accommodations</a>
+        <a class="topic-link" href="content/en/glossary.html" hx-get="content/en/glossary.html" hx-target="#content" hx-swap="innerHTML" hx-indicator=".loading-indicator" data-page="glossary"><span>08</span> Glossary & sources</a>
+      </nav>
+      <div class="sidebar-note">
+        <span class="note-icon" aria-hidden="true">ⓘ</span>
+        <p data-i18n="sidebarNote">Start with the overview, then explore each topic. You can change the visual settings at any time.</p>
+      </div>
+    </aside>
+
+    <section class="content-column">
+      <div class="content-toolbar">
+        <div><p class="breadcrumb" data-i18n="breadcrumb">LEARNING GUIDE / START HERE</p><p class="content-kicker" id="current-section-label" data-i18n="startHere">Start here</p></div>
+        <div class="reading-tools">
+          <button type="button" class="small-tool" id="reading-help-toggle" _="on click toggle .is-open on #reading-help" data-i18n="readingHelp">Reading help</button>
+        </div>
+      </div>
+      <div id="reading-help" class="reading-help">
+        <strong data-i18n="readingHelpTitle">A note about language</strong>
+        <p data-i18n="readingHelpText">Terms can vary by country, diagnostic system, and community. This guide explains common clinical concepts; it does not diagnose anyone. A person's preferences for identity-first or person-first language should be respected.</p>
+      </div>
+      <div id="content" class="article-content" aria-live="polite" aria-busy="false">
+        <section class="welcome-panel">
+          <div class="welcome-symbol" aria-hidden="true">◎</div>
+          <p class="eyebrow" data-i18n="welcomeEyebrow">A MAP BEFORE THE DETAILS</p>
+          <h2 data-i18n="welcomeTitle">Three related ideas. Three different meanings.</h2>
+          <p data-i18n="welcomeText">Developmental disabilities describe a broad group of conditions that begin during development and may affect everyday functioning. Neurodevelopmental disorders are a clinical grouping. Mental health conditions concern clinically significant changes in thinking, emotion, or behaviour. Intellectual disability is one specific neurodevelopmental condition.</p>
+          <div class="welcome-actions">
+            <a class="primary-link" href="content/en/overview.html" hx-get="content/en/overview.html" hx-target="#content" hx-swap="innerHTML" hx-indicator=".loading-indicator" data-page="overview" data-i18n="beginOverview">Begin with the overview <span aria-hidden="true">→</span></a>
+            <span class="quiet-caption" data-i18n="readingTime">About 15–20 minutes</span>
+          </div>
+        </section>
+        <div class="quick-grid grid gap-4 md:grid-cols-3">
+          <article class="quick-card quick-blue"><span class="quick-number">01</span><h3 data-i18n="quickOneTitle">Developmental</h3><p data-i18n="quickOneText">When a condition begins and how it affects development and daily life.</p></article>
+          <article class="quick-card quick-purple"><span class="quick-number">02</span><h3 data-i18n="quickTwoTitle">Mental health</h3><p data-i18n="quickTwoText">How clinically significant changes in mood, thought, or behaviour affect wellbeing.</p></article>
+          <article class="quick-card quick-amber"><span class="quick-number">03</span><h3 data-i18n="quickThreeTitle">Intellectual</h3><p data-i18n="quickThreeText">Intellectual functioning and adaptive skills considered together.</p></article>
+        </div>
+        <div class="welcome-footnote"><strong data-i18n="importantLabel">Important:</strong> <span data-i18n="welcomeFootnote">These descriptions are educational. People are individuals, and support needs cannot be inferred from a diagnosis or a diagram alone.</span></div>
+      </div>
+      <div class="loading-indicator htmx-indicator" aria-hidden="true"><span class="loader-dot"></span><span data-i18n="loading">Loading topic…</span></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner"><span>NEUROGUIDE · <span data-i18n="footerText">An educational, non-diagnostic resource</span></span><span data-i18n="footerUpdated">Content reviewed: December 2026</span></div>
+  </footer>
+  <noscript><p class="noscript-message">This learning interface requires JavaScript and a local web server to load topic pages. You can still browse the source HTML files in the content folders.</p></noscript>
+</body>
+</html>
